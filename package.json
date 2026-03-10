@@ -1,7 +1,7 @@
 {
   "name": "my-app",
   "private": true,
-  "homepage": "https://unclesiu.github.io/fe5_react",
+  "homepage": "https://unclesiu.github.io/fe5_react.git",
   "version": "0.0.0",
   "type": "module",
   "scripts": {
