@@ -1,0 +1,43 @@
+import SocialLinks from "./SocialLinks";
+import PageLinks from "./PageLinks";
+import logo from "../assets/logo.png";
+import { useState } from "react";
+const Navbar = () => { 
+    const [isToggled, setToggle] = useState(false);
+    const handleToggle = () => {<StrictMode></StrictMode>
+        setToggle(!isToggled);
+    };
+  return ( 
+      <nav className="navbar">
+        <div className="container navbar-flex">
+             <a href="./index.html" className="logo">
+            <img src={logo} alt="" />
+            </a>
+            <div className="main-menu">
+                 <ul className="main-menu-list">
+                    <PageLinks />
+                </ul>
+
+                <ul className="main-menu-icons">
+                     <SocialLinks />
+                     </ul>
+             </div>
+                    <div className="mobile-menu">
+                        <div className="mobile-menu-toggle" onClick={handleToggle}>
+                            <i className="fa-solid fa-bars"></i>  
+                        </div>
+                        <div className="mobile-menu-items">
+                            <ul className={`mobile-menu-list $(isToggled ? "active" : ""}`}>
+                                {/* empty string */}
+                                <PageLinks />
+                            </ul>
+                        </div>
+                    </div>                                                                     
+        </div>
+      </nav>
+ 
+  );
+};
+
+export default Navbar;
+
